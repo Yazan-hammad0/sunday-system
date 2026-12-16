@@ -190,7 +190,7 @@ var App = (function () {
     var ahead = dinner.steps.map(function (s, i) { return { s: s, i: i }; }).filter(function (x) { return x.s.ahead; });
 
     var askName = Store.me() ? "" :
-      '<form class="card hello" data-form="name"><label for="f-name"><b>Who is cooking on this phone?</b><span class="muted">Just a first name, so the app can talk to you. It stays on this phone.</span></label>' +
+      '<form class="card hello" data-form="name"><label for="f-name"><b>Who is cooking on this phone?</b><span class="muted">Just a first name, so the app can talk to you. It shows next to what you tick.</span></label>' +
       '<div class="row"><input id="f-name" name="name" autocomplete="given-name" placeholder="First name" maxlength="30"><button class="btn" type="submit">Save</button></div></form>';
 
     var thaw = dinner.thaw
@@ -386,7 +386,9 @@ var App = (function () {
         '<p class="muted">It needs a free Supabase table. The steps are in docs/BACKEND.md in the repo.</p></section>';
     } else if (!k.code) {
       sharing = '<section class="card"><h2>Live sharing</h2><p>Make a shared kitchen, then send the link to the other phone. From then on, ticks, the shop list and cooking progress show up on both phones within a few seconds.</p>' +
-        '<button class="btn pop" data-act="kitchen-new">Make a shared kitchen</button></section>';
+        '<button class="btn pop" data-act="kitchen-new">Make a shared kitchen</button></section>' +
+        '<form class="card" data-form="join"><label for="f-join"><b>Join a kitchen</b><span class="muted">Got a kitchen link? Paste it here. Do this inside the app on your home screen.</span></label>' +
+        '<div class="row"><input id="f-join" name="link" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Paste the link"><button class="btn" type="submit">Join</button></div></form>';
     } else {
       var st = k.status === "ok" ? "Live. Last synced " + (k.last ? hm(k.last) : "just now") + "."
         : k.status === "offline" ? "Offline right now. Your ticks are saved here and go up when you are back online."
@@ -461,11 +463,15 @@ var App = (function () {
   function shareKitchen() {
     var link = Store.kitchen().link;
     if (!link) return;
-    var text = "Our dinner app. Open this on your phone to share ticks and the shop list:";
+    var text = "Our dinner app. Add it to your home screen, open it, tap the round button top right, and paste this link under Join a kitchen:";
     if (navigator.share) navigator.share({ title: "Dinner", text: text, url: link }).catch(function (e) { if (!e || e.name !== "AbortError") copy(link, "Link copied. Send it on WhatsApp."); });
     else copy(link, "Link copied. Send it on WhatsApp.");
   }
   var forms = {
+    join: function (form) {
+      if (Store.joinKitchen(form.elements.link.value)) toast("You joined the shared kitchen.");
+      else toast("That is not a kitchen link. Ask for the link again.");
+    },
     name: function (form) {
       var v = form.elements.name.value.trim();
       if (!v) { form.elements.name.focus(); return; }

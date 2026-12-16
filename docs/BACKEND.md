@@ -104,8 +104,10 @@ Then commit and push.
 
 ### 5. Make the kitchen
 
-1. On your phone, open the app, tap the round button top right (your initial), then **Make a shared kitchen**.
-2. Send the link to Anna (WhatsApp is fine). She opens it once on her phone, then adds the app to her home screen from there.
+Do this inside the app on the home screen, not in Safari: on iPhone the home-screen app keeps its own storage, apart from Safari and from WhatsApp's browser.
+
+1. On your phone, open the app from the home screen, tap the round button top right (your initial), then **Make a shared kitchen**. Send the link to Anna (WhatsApp is fine).
+2. Anna adds the app to her home screen first, opens it from there, taps the round button top right, and pastes the link under **Join a kitchen**.
 3. Tick something on one phone. Within about 5 seconds it shows on the other, with the name of who ticked it.
 
 ## What is stored

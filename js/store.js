@@ -225,6 +225,13 @@ var Store = (function () {
       return { possible: Backend.on, code: code, link: code ? linkFor(code) : "", status: sync.status, last: sync.last };
     },
     createKitchen: function () { setLS(KEY_KITCHEN, newCode()); sync.dirty = true; startSync(); emit("local"); return linkFor(kitchenCode()); },
+    /* paste a kitchen link or the bare code. Needed on iPhone: the home-screen app does not share storage with Safari or WhatsApp. */
+    joinKitchen: function (text) {
+      var m = /(?:k=)?([a-f0-9]{24,64})\s*$/.exec(String(text || "").trim().toLowerCase());
+      if (!m) return false;
+      setLS(KEY_KITCHEN, m[1]); sync.dirty = true; startSync(); emit("local");
+      return true;
+    },
     leaveKitchen: function () { delLS(KEY_KITCHEN); clearInterval(sync.timer); sync.status = Backend.on ? "alone" : "off"; emit("local"); },
     syncNow: pull,
 

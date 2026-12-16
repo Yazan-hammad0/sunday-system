@@ -99,9 +99,19 @@ async function evening(browser) {
   await A.snap('me-shared');
 
   // Anna opens the link
-  await pb.goto(link.replace(/^https?:\/\/[^/]+\/[^#]*/, base)); await pb.waitForSelector('#f-name');
-  if (/k=/.test(pb.url())) B.note('kitchen code left in the address bar');
+  // Anna pastes the link inside her home-screen app (iPhone keeps that storage apart from Safari)
+  await pb.goto(base + '#/me'); await pb.waitForSelector('#f-join');
+  await pb.fill('#f-join', 'not a link'); await pb.click('form[data-form=join] button');
+  if (await pb.evaluate(() => Store.kitchen().code)) B.note('joined with a bad link');
+  await pb.fill('#f-join', link); await pb.click('form[data-form=join] button');
+  await B.tick(1000); await B.check('joined');
   await pb.fill('#f-name', 'Anna'); await pb.click('form[data-form=name] button');
+  // opening the link straight in a browser also works, and the code leaves the address bar
+  const C = await phone({ browser, name: 'linkopen', scheme: 'light', backend: true });
+  await C.page.goto(link.replace(/^https?:\/\/[^/]+\/[^#]*/, base)); await C.page.waitForSelector('.hero');
+  if (/k=/.test(C.page.url())) C.note('kitchen code left in the address bar');
+  if (!(await C.page.evaluate(() => Store.kitchen().code))) C.note('opening the link did not join');
+  await C.ctx.close();
   await B.tick(1000);
   if (!(await pb.evaluate(() => Store.kitchen().code))) B.note('did not join the kitchen');
 

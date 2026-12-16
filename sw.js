@@ -1,5 +1,5 @@
 // Sunday System offline cache. release.py stamps VERSION; a new VERSION makes phones download everything fresh.
-const VERSION = "6c4d58a8d9";
+const VERSION = "d31f51cbbe";
 const CACHE = "sunday-" + VERSION;
 const SHELL = ["./", "./index.html", "./css/app.css", "./js/config.js", "./js/backend.js", "./js/store.js", "./js/app.js", "./js/shell.js", "./manifest.webmanifest",
   "./icons/icon-180.png", "./icons/icon-512.png", "./fonts/familjen-grotesk-latin.woff2", "./fonts/atkinson-next-latin.woff2"];

@@ -1,5 +1,5 @@
 /* Screen-tall layout for the home-screen app, update card, service worker. Same idea as in Klaar and ICON Green. */
-var SUNDAY_VERSION = "6c4d58a8d9", SUNDAY_NEWS = "Rebuilt like Klaar: works offline, chimes when a timer is done, and ready for live sharing between phones";
+var SUNDAY_VERSION = "d31f51cbbe", SUNDAY_NEWS = "Join a shared kitchen by pasting the link inside the app";
 (function () {
   var root = document.documentElement, info = {};
   /* Home-screen app: the whole app is one block exactly as tall as the screen.
