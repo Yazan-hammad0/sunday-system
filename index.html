@@ -3,22 +3,30 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Sunday System</title>
-  <meta name="theme-color" content="#f6f1e9" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#1c1a17" media="(prefers-color-scheme: dark)">
+  <title>Dinner</title>
+  <meta name="description" content="Tonight's dinner, step by step.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#F6F0E6" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#17130F" media="(prefers-color-scheme: dark)">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="Dinner">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
-  <link rel="apple-touch-icon" href="icon-180.png">
-  <link rel="icon" href="icon-180.png">
-  <link rel="manifest" href="manifest.json">
-  <link rel="stylesheet" href="style.css">
+  <link rel="apple-touch-icon" href="icons/icon-180.png">
+  <link rel="icon" href="icons/icon-180.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="preload" href="fonts/familjen-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/atkinson-next-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/app.css">
 </head>
 <body>
-  <main id="app" aria-live="polite">
-    <p class="muted center pad">Loading tonight's plan...</p>
-  </main>
-  <script src="app.js"></script>
+  <header class="top" id="top"></header>
+  <main id="main"><p class="hint center">Getting tonight ready...</p></main>
+  <script src="js/config.js"></script>
+  <script src="js/backend.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/shell.js"></script>
+  <script>App.start();</script>
 </body>
 </html>
