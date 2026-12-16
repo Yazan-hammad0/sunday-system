@@ -1,0 +1,37 @@
+{
+  "week": "2026-W51",
+  "dinners": [
+    {
+      "date": "2026-12-16",
+      "name": "Coconut broth bowl with crispy tofu",
+      "who": "both",
+      "source": "https://example.com/recipe",
+      "thaw": null,
+      "ingredients": [
+        {"item": "firm tofu", "amount": "400 g", "have": true},
+        {"item": "coconut milk", "amount": "1 tin (400 ml)", "have": true},
+        {"item": "vegetable stock", "amount": "500 ml", "have": true},
+        {"item": "rice noodles", "amount": "200 g", "have": false},
+        {"item": "shallots", "amount": "2", "have": true},
+        {"item": "fresh ginger", "amount": "thumb-sized piece", "have": true},
+        {"item": "garlic", "amount": "3 cloves", "have": true},
+        {"item": "pak choi", "amount": "2 heads", "have": false},
+        {"item": "lime", "amount": "1", "have": false},
+        {"item": "soy sauce", "amount": "2 tbsp", "have": true},
+        {"item": "cornflour", "amount": "2 tbsp", "have": true},
+        {"item": "fresh coriander", "amount": "small bunch", "have": false}
+      ],
+      "steps": [
+        {"text": "Press the tofu between two plates with something heavy on top", "minutes": 30, "ahead": true, "hands_off": true},
+        {"text": "Slice shallots, ginger and garlic. Cut the pak choi in quarters", "minutes": 10, "ahead": true},
+        {"text": "Cube the tofu and toss it in cornflour and a pinch of salt", "minutes": 5},
+        {"text": "Soften shallots, ginger and garlic in a little oil", "minutes": 5},
+        {"text": "Add coconut milk and stock, bring to a simmer", "minutes": 15, "hands_off": true},
+        {"text": "Fry the tofu until golden on all sides", "minutes": 10},
+        {"text": "Soak or boil the rice noodles", "minutes": 5},
+        {"text": "Add pak choi to the broth for the last 3 minutes, season with soy and lime", "minutes": 3},
+        {"text": "Noodles in bowls, broth over, tofu and coriander on top", "minutes": 3}
+      ]
+    }
+  ]
+}
