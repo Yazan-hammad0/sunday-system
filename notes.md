@@ -2,7 +2,8 @@
 
 ## Status
 - 16 Dec 2026: cook-flow page built and tested at phone size (tonight view, do-ahead list, start, done/next, hands-off steps running alongside, shop list with send to Anna).
-- Committed locally. Not online yet: waiting for GitHub login (gh installed via Homebrew).
+- Live: https://yazan-hammad0.github.io/sunday-system/ (repo Yazan-hammad0/sunday-system, public).
+- Commits use the GitHub noreply email (push of private email is blocked).
 
 ## Decisions
 - Plain HTML, CSS and JavaScript. No build step, no frameworks.
@@ -14,7 +15,7 @@
 - Hosting: GitHub Pages (public link, meal plans only).
 
 ## Open items
-- Finish GitHub login, create repo, turn on Pages, send link.
+- Give PLAN-FORMAT.md to the House project Claude. Decide how it gets plan files into the repo.
 
 ## Next step
-- Deploy, then wait for Yazan's feedback before building more.
+- Wait for Yazan's feedback from a real evening before building more.
