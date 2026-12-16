@@ -1,15 +1,20 @@
 # Sunday System app
 
 ## Status
-- 16 Dec 2026: first build of the cook-flow page started from the brief (House project).
+- 16 Dec 2026: cook-flow page built and tested at phone size (tonight view, do-ahead list, start, done/next, hands-off steps running alongside, shop list with send to Anna).
+- Committed locally. Not online yet: waiting for GitHub login (gh installed via Homebrew).
 
 ## Decisions
 - Plain HTML, CSS and JavaScript. No build step, no frameworks.
-- One plan file per week in plans/, named like 2026-W51.json. The app only reads it.
-- Hosting: GitHub Pages (public link, so meal plans only).
+- One plan file per week in plans/, named by ISO week (2026-W51.json). App loads this week and next week.
+- Format spec for the House project Claude: PLAN-FORMAT.md.
+- hands_off step runs alongside the next step; the step after that waits for it.
+- Progress and shop ticks live in each phone's localStorage (not shared between phones).
+- Sample plan dated 16 Dec (W51) so it shows as tonight. Thaw is null in the sample.
+- Hosting: GitHub Pages (public link, meal plans only).
 
 ## Open items
-- GitHub CLI not installed yet; Yazan needs to log in to GitHub once.
+- Finish GitHub login, create repo, turn on Pages, send link.
 
 ## Next step
-- Build, test on phone size, deploy, send link.
+- Deploy, then wait for Yazan's feedback before building more.
